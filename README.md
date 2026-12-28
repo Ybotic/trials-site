@@ -20,7 +20,7 @@ python content/demo.py before
 python content/demo.py after
 ```
 
-`lib/headline.ts` holds the headline and `lib/links.ts` the links. The resume link is hidden until its URL is set.
+`lib/headline.ts` holds the headline and `lib/links.ts` the links.
 
 ```bash
 npm install
