@@ -1,5 +1,7 @@
 # Same agent. Same tests. Different scores.
 
+**Live at [ybot.wf/trials](https://www.ybot.wf/trials)**
+
 One static page about `trials`, an option I added to
 [my fork of TraceRoot's Python SDK](https://github.com/Ybotic/traceroot-py/tree/feat/eval-trials).
 Independent project by Yuvraj Mehta, not affiliated with TraceRoot.
@@ -24,7 +26,7 @@ python content/demo.py after
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3000/trials
 npm run lint
 npm run build
 ```

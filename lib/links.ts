@@ -1,3 +1,4 @@
+export const SITE_URL = "https://www.ybot.wf/trials";
 export const CODE_URL = "https://github.com/Ybotic/traceroot-py/tree/feat/eval-trials";
 export const GITHUB_URL = "https://github.com/Ybotic";
 export const TRACEROOT_URL = "https://github.com/traceroot-ai/traceroot-py";

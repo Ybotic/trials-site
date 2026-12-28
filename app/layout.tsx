@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Outfit } from "next/font/google";
 import { HEADLINE } from "@/lib/headline";
+import { SITE_URL } from "@/lib/links";
 import "./globals.css";
 
 const sans = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
@@ -9,14 +10,13 @@ const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], w
 const title = HEADLINE.join(" ");
 const description =
   "A trials option for TraceRoot's Python SDK. It runs every test case several times and shows which results you can't trust. By Yuvraj Mehta.";
-// Vercel sets this at build time. Social previews need an absolute image URL.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
   title,
   description,
-  openGraph: { title, description, type: "website" },
+  openGraph: { title, description, url: SITE_URL, type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
