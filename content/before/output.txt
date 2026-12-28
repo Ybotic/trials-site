@@ -1,0 +1,27 @@
+Run 1: 6 of 10 correct
+EvalRunResult(name='refund-agent', cases=10, errored=0, not_scored=10, task_errors=0, upload=uploaded)
+  correct: mean=0.6 pass=6/10 count=10
+
+Run 2: 7 of 10 correct
+EvalRunResult(name='refund-agent', cases=10, errored=0, not_scored=10, task_errors=0, upload=uploaded)
+  correct: mean=0.7 pass=7/10 count=10
+
+Run 3: 5 of 10 correct
+EvalRunResult(name='refund-agent', cases=10, errored=0, not_scored=10, task_errors=0, upload=uploaded)
+  correct: mean=0.5 pass=5/10 count=10
+
+Run 4: 6 of 10 correct
+EvalRunResult(name='refund-agent', cases=10, errored=0, not_scored=10, task_errors=0, upload=uploaded)
+  correct: mean=0.6 pass=6/10 count=10
+
+case                      run 1  run 2  run 3  run 4
+refund-unopened-item      pass   pass   pass   pass
+refund-wrong-size         pass   pass   pass   pass
+refund-charged-twice      pass   pass   pass   pass
+refund-arrived-broken     pass   pass   pass   pass
+refund-lost-parcel        pass   pass   FAIL   pass
+refund-gift-no-receipt    FAIL   pass   pass   FAIL
+refund-late-return        FAIL   pass   FAIL   FAIL
+refund-part-of-order      pass   FAIL   FAIL   pass
+refund-used-item          FAIL   FAIL   FAIL   FAIL
+refund-final-sale         FAIL   FAIL   FAIL   FAIL

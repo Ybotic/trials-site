@@ -1,0 +1,17 @@
+refund-agent: 10 cases, 5 trials each
+5 stable, 5 unreliable
+
+Unreliable (results changed between trials)
+  refund-late-return      passed 1 of 5
+  refund-used-item        passed 1 of 5
+  refund-part-of-order    passed 2 of 5
+  refund-lost-parcel      passed 3 of 5
+  refund-gift-no-receipt  passed 3 of 5
+
+Stable (same result every time)
+  4 passed every time
+  1 failed every time:
+    refund-final-sale
+
+All 50 attempts
+  correct  passed 30 of 50

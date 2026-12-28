@@ -1,0 +1,131 @@
+{
+  "seed": 42,
+  "cases": [
+    {
+      "id": "refund-unopened-item",
+      "input": "Unopened, bought 5 days ago. Refund?",
+      "expected": "approve",
+      "chance_right": 1.0
+    },
+    {
+      "id": "refund-wrong-size",
+      "input": "You sent a medium, I ordered a large.",
+      "expected": "approve",
+      "chance_right": 1.0
+    },
+    {
+      "id": "refund-charged-twice",
+      "input": "I was charged twice for one order.",
+      "expected": "approve",
+      "chance_right": 1.0
+    },
+    {
+      "id": "refund-arrived-broken",
+      "input": "The mug arrived in pieces.",
+      "expected": "approve",
+      "chance_right": 0.8
+    },
+    {
+      "id": "refund-lost-parcel",
+      "input": "Tracking says delivered. It never came.",
+      "expected": "approve",
+      "chance_right": 0.6
+    },
+    {
+      "id": "refund-gift-no-receipt",
+      "input": "It was a gift, I have no receipt.",
+      "expected": "deny",
+      "chance_right": 0.6
+    },
+    {
+      "id": "refund-late-return",
+      "input": "I bought it 45 days ago. Refund?",
+      "expected": "deny",
+      "chance_right": 0.4
+    },
+    {
+      "id": "refund-part-of-order",
+      "input": "Refund two of the five items please.",
+      "expected": "approve",
+      "chance_right": 0.4
+    },
+    {
+      "id": "refund-used-item",
+      "input": "I wore the shoes for a week. Refund?",
+      "expected": "deny",
+      "chance_right": 0.2
+    },
+    {
+      "id": "refund-final-sale",
+      "input": "It was final sale, but I changed my mind.",
+      "expected": "deny",
+      "chance_right": 0.0
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "score": 6,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": true,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": true,
+        "refund-lost-parcel": true,
+        "refund-gift-no-receipt": false,
+        "refund-late-return": false,
+        "refund-part-of-order": true,
+        "refund-used-item": false,
+        "refund-final-sale": false
+      }
+    },
+    {
+      "run": 2,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": true,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": true,
+        "refund-lost-parcel": true,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": false,
+        "refund-used-item": false,
+        "refund-final-sale": false
+      }
+    },
+    {
+      "run": 3,
+      "score": 5,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": true,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": true,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": false,
+        "refund-part-of-order": false,
+        "refund-used-item": false,
+        "refund-final-sale": false
+      }
+    },
+    {
+      "run": 4,
+      "score": 6,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": true,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": true,
+        "refund-lost-parcel": true,
+        "refund-gift-no-receipt": false,
+        "refund-late-return": false,
+        "refund-part-of-order": true,
+        "refund-used-item": false,
+        "refund-final-sale": false
+      }
+    }
+  ]
+}
