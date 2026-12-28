@@ -1,0 +1,21 @@
+# Same agent. Same tests. Different scores.
+
+One static page about `trials`, an option I added to
+[my fork of TraceRoot's Python SDK](https://github.com/Ybotic/traceroot-py/tree/feat/eval-trials).
+Independent project by Yuvraj Mehta, not affiliated with TraceRoot.
+
+Every result on the page is read from `content/` by `lib/data.ts`:
+
+- `content/before`: 4 separate runs of a fake agent, without the change.
+- `content/after`: 1 run with `trials=5`.
+- `content/tests.txt`: the last line of the SDK's full test run with the change.
+- `content/demo.py`: the script that wrote `before` and `after`. No AI model is called.
+
+`lib/links.ts` holds the links. The resume link is hidden until its URL is set.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
+```

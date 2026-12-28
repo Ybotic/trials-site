@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Each pair is light / dark. The system picks, unless the toggle sets data-theme. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e9ebf0, #0b0d12);
+  --card: light-dark(#ffffff, #161a22);
+  --main: light-dark(#111827, #f3f4f6);
+  --body: light-dark(#4b5563, #a8b0bd);
+  --muted: light-dark(#6b7280, #8b93a1);
+  --accent: light-dark(#4338ca, #a5b4fc);
+  --dark: light-dark(#111827, #252b38);
+  --rule: light-dark(#e9ebf0, #252b38);
+  --approve: light-dark(#047857, #6ee7b7);
+  --approve-soft: light-dark(#ecfdf5, #12332b);
+  --deny: light-dark(#be123c, #fda4af);
+  --deny-soft: light-dark(#fff1f2, #3d1c28);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-main: var(--main);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-dark: var(--dark);
+  --color-rule: var(--rule);
+  --color-approve: var(--approve);
+  --color-approve-soft: var(--approve-soft);
+  --color-deny: var(--deny);
+  --color-deny-soft: var(--deny-soft);
+  /* The same in both modes */
+  --color-block: #4338ca;
+  --color-warm: #fde68a;
+  --color-warm-ink: #111827;
+  --color-warm-label: #78350f;
+  --color-on-dark: #f9fafb;
+  --color-approve-lit: #6ee7b7;
+  --color-deny-lit: #fda4af;
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-outfit);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--page);
+  color: var(--body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .card {
+    border-radius: 24px;
+    padding: 24px;
+    background: var(--card);
+  }
+
+  .label {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-title {
+    font-family: var(--font-outfit);
+    font-weight: 700;
+    font-size: clamp(32px, 2.8vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--main);
+  }
+
+  .card-title {
+    font-family: var(--font-outfit);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.1;
+    color: var(--main);
+  }
+
+  .lift:hover {
+    color: var(--accent);
+  }
+
+  /* The yellow block looks the same in both modes, so its accent does too. */
+  .warm {
+    --accent: #4338ca;
+  }
+
+  @media (min-width: 640px) {
+    .card {
+      padding: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lift {
+      transition:
+        color 0.15s,
+        translate 0.15s;
+    }
+
+    .lift:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+
+/* Attempts appear one after another, the way they ran. */
+@media (prefers-reduced-motion: no-preference) {
+  .attempt {
+    animation: attempt 0.25s ease-out backwards;
+  }
+
+  @keyframes attempt {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
