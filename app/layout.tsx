@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Outfit } from "next/font/google";
+import { HEADLINE } from "@/lib/headline";
 import "./globals.css";
 
 const sans = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "600"] });
 
-const title = "Same agent. Same tests. Different scores.";
+const title = HEADLINE.join(" ");
 const description =
   "A trials option for TraceRoot's Python SDK. It runs every test case several times and shows which results you can't trust. By Yuvraj Mehta.";
 // Vercel sets this at build time. Social previews need an absolute image URL.

@@ -3,6 +3,7 @@ import { Mark } from "@/components/mark";
 import { Results } from "@/components/results";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { data } from "@/lib/data";
+import { HEADLINE } from "@/lib/headline";
 import { CODE_URL, GITHUB_URL, INSTALL, RESUME_URL, TRACEROOT_URL } from "@/lib/links";
 
 const total = data.cases.length;
@@ -42,7 +43,7 @@ function Grid() {
                   <span className="font-mono text-[13px] leading-5 text-main sm:text-sm">{result.id}</span>
                   {flipped && (
                     <span className="mt-1 block w-fit rounded-full bg-warm px-2.5 py-0.5 text-[13px] font-medium text-warm-ink lg:mt-0 lg:ml-3 lg:inline-block">
-                      answer changed
+                      changed
                     </span>
                   )}
                 </th>
@@ -82,7 +83,7 @@ const CODE = ["result = evaluate(", '    name="refund-agent",', "    dataset=cas
 
 function Code() {
   return (
-    <div className="mt-8 grid gap-4">
+    <div className="mt-8 grid grid-cols-1 gap-4">
       <div className="rounded-3xl bg-dark py-6 text-on-dark">
         <div className="flex items-center justify-between gap-4 px-6 sm:px-8">
           <p className="label text-on-dark">Your test script</p>
@@ -125,7 +126,7 @@ function Code() {
 const STEPS = [
   {
     title: `Run each case ${data.trials} times`,
-    body: "Every attempt starts fresh. Nothing is carried over from the attempt before it.",
+    body: "Every attempt runs the agent and the checks again, on its own copy of the question.",
   },
   {
     title: "Check every answer",
@@ -144,13 +145,16 @@ export default function Home() {
         <section>
           <div className="card flex flex-col justify-between gap-12 sm:min-h-[26rem]">
             <div className="flex items-center justify-between gap-4">
-              <p className="label">A new option for TraceRoot&rsquo;s Python SDK</p>
+              <p className="label">An option I built for TraceRoot&rsquo;s Python SDK</p>
               <ThemeToggle />
             </div>
             <div>
               <h1 className="font-display text-[clamp(44px,6vw,88px)] leading-[0.95] font-bold tracking-[-0.03em] text-main">
-                <span className="block">Same agent.</span> <span className="block">Same tests.</span>{" "}
-                <span className="block">Different scores.</span>
+                {HEADLINE.map((line) => (
+                  <span key={line} className="block">
+                    {line}{" "}
+                  </span>
+                ))}
               </h1>
               <p className="mt-8 max-w-[560px] text-[clamp(17px,1.6vw,20px)] leading-normal">
                 Testing each case once can&rsquo;t tell you which score to trust.
@@ -177,8 +181,9 @@ export default function Home() {
             The answers keep changing
           </h2>
           <p className="mt-4 max-w-[640px] text-[17px]">
-            An AI agent can answer the same question differently each time. This one decides customer refunds. Nothing
-            about it changed between runs, but {data.flipped} of its {total} answers did.
+            AI agents can answer the same question differently each time. This demo uses a fake agent that decides
+            customer refunds. Nothing about it changed between runs, but the result changed in {data.flipped} of the{" "}
+            {total} cases.
           </p>
           <Grid />
         </section>

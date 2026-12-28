@@ -1,9 +1,14 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { data } from "@/lib/data";
+import { HEADLINE } from "@/lib/headline";
 
-export const alt = `Same agent. Same tests. Different scores: ${data.scores.join(", ")} out of ${data.cases.length}.`;
+export const alt = `${HEADLINE.join(" ")} ${data.scores.join(", ")} out of ${data.cases.length}.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const font = readFileSync(join(process.cwd(), "assets", "Outfit-Bold.ttf"));
 
 export default function Image() {
   return new ImageResponse(
@@ -18,11 +23,12 @@ export default function Image() {
           background: "#e9ebf0",
           color: "#111827",
           padding: 48,
+          fontFamily: "Outfit",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>
-          <span>Same agent. Same tests.</span>
-          <span>Different scores.</span>
+          <span>{HEADLINE.slice(0, -1).join(" ")}</span>
+          <span>{HEADLINE.at(-1)}</span>
         </div>
         <div style={{ display: "flex", gap: 20 }}>
           {data.scores.map((score, index) => (
@@ -50,6 +56,6 @@ export default function Image() {
         </span>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Outfit", data: font, weight: 700 }] },
   );
 }

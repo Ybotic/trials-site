@@ -35,7 +35,7 @@ function TrialsResult({ result }: { result: Case }) {
   return (
     <span className={`${PILL} ${passed ? "bg-approve-soft text-approve" : "bg-deny-soft text-deny"}`}>
       <Mark kind={passed ? "pass" : "fail"} />
-      Stable: always {passed ? "passes" : "fails"}
+      Stable: {passed ? "passed" : "failed"} all {result.attempts.length}
     </span>
   );
 }
@@ -55,7 +55,7 @@ function Attempts({ result, id }: { result: Case; id: string }) {
             className={`attempt flex items-center gap-3 rounded-2xl p-3 sm:flex-col sm:items-start ${attempt.passed ? "bg-approve-soft text-approve" : "bg-deny-soft text-deny"}`}
           >
             <Mark kind={attempt.passed ? "pass" : "fail"} />
-            <span className="flex flex-1 flex-wrap justify-between gap-x-3 sm:flex-col">
+            <span className="flex flex-1 justify-between gap-x-3 max-[359px]:flex-col sm:flex-col">
               <span>Attempt {index + 1}</span>
               <span className="font-semibold">
                 {attempt.passed ? "Right" : "Wrong"}: {attempt.answer}
@@ -98,6 +98,7 @@ export function Results({
                   type="radio"
                   className="sr-only"
                   name="version"
+                  value={option.value}
                   checked={version === option.value}
                   onChange={() => setVersion(option.value)}
                 />

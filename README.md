@@ -11,7 +11,7 @@ Every result on the page is read from `content/` by `lib/data.ts`:
 - `content/tests.txt`: the last line of the SDK's full test run with the change.
 - `content/demo.py`: the script that wrote `before` and `after`. No AI model is called.
 
-`lib/links.ts` holds the links. The resume link is hidden until its URL is set.
+`lib/headline.ts` holds the headline and `lib/links.ts` the links. The resume link is hidden until its URL is set.
 
 ```bash
 npm install
@@ -19,3 +19,5 @@ npm run dev     # http://localhost:3000
 npm run lint
 npm run build
 ```
+
+The Outfit font in `assets/` is under the SIL Open Font License (`assets/OFL.txt`).
