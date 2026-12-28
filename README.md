@@ -11,6 +11,15 @@ Every result on the page is read from `content/` by `lib/data.ts`:
 - `content/tests.txt`: the last line of the SDK's full test run with the change.
 - `content/demo.py`: the script that wrote `before` and `after`. No AI model is called.
 
+To rerun the demo (Python 3.11 or newer). It prints the same results every time and rewrites the
+files in `content/before` and `content/after`; only ids and timings change:
+
+```bash
+pip install "traceroot @ git+https://github.com/Ybotic/traceroot-py@feat/eval-trials"
+python content/demo.py before
+python content/demo.py after
+```
+
 `lib/headline.ts` holds the headline and `lib/links.ts` the links. The resume link is hidden until its URL is set.
 
 ```bash

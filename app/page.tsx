@@ -79,7 +79,7 @@ function Grid() {
   );
 }
 
-const CODE = ["result = evaluate(", '    name="refund-agent",', "    dataset=cases,", "    task=refund_agent,", "    scorers=[correct],", "    local=True,", `    trials=${data.trials},`, ")", "print(result.summary())"];
+const CODE = ["from traceroot.eval import evaluate", "", "result = evaluate(", '    name="refund-agent",', "    dataset=cases,", "    task=refund_agent,", "    scorers=[correct],", "    local=True,", `    trials=${data.trials},`, ")", "print(result.summary())"];
 
 function Code() {
   return (
@@ -100,7 +100,7 @@ function Code() {
               key={line}
               className={`block w-max min-w-full px-6 sm:px-8 ${line.includes("trials=") ? "bg-warm font-semibold text-warm-ink" : ""}`}
             >
-              {line}
+              {line || " "}
             </span>
           ))}
         </pre>
@@ -219,6 +219,10 @@ export default function Home() {
           <h2 id="code" className="section-title">
             One line to turn it on
           </h2>
+          <p className="mt-4 max-w-[640px] text-[17px]">
+            Add <code className="font-mono text-[0.9em] text-main">trials={data.trials}</code> to a local run.{" "}
+            <code className="font-mono text-[0.9em] text-main">local=True</code> means nothing is sent to TraceRoot.
+          </p>
           <Code />
         </section>
 
