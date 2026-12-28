@@ -1,0 +1,236 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": false,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "reason": "The item is unused and was bought within the last 30 days.",
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "reason": "The order size mismatch.",
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "reason": "Shop made a mistake.",
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "reason": "Wrong item",
+          "decision": "deny"
+        },
+        "refund-lost-parcel": {
+          "reason": "The item was lost.",
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "reason": "The gift has no return policy.",
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "reason": "Item was bought more than 30 days ago",
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "reason": "The customer wants refunds for only part of an order.",
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "reason": "The item was used.",
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "reason": "The item was a final sale.",
+          "decision": "deny"
+        }
+      }
+    },
+    {
+      "run": 2,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": false,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "reason": "The item was not used.",
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "reason": "The size mismatch is not considered a refundable error.",
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "reason": "The shop made a mistake by charging twice.",
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "reason": "Wrong item",
+          "decision": "deny"
+        },
+        "refund-lost-parcel": {
+          "reason": "The item was lost.",
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "reason": "The customer has no receipt for the gift item.",
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "reason": "Item was bought more than 30 days ago",
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "reason": "The customer wants a refund for only part of an order.",
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "reason": "The item was used.",
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "reason": "The item was final sale.",
+          "decision": "deny"
+        }
+      }
+    },
+    {
+      "run": 3,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": false,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "reason": "The item is unused within the last 30 days.",
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "reason": "The size of the product does not match your order.",
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "reason": "The shop made a mistake.",
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "reason": "Wrong item",
+          "decision": "deny"
+        },
+        "refund-lost-parcel": {
+          "reason": "The item was lost",
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "reason": "The item was bought as a gift and has no receipt.",
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "reason": "Item was purchased more than 30 days ago",
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "reason": "The customer wants a refund for only part of an order.",
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "reason": "The item was used.",
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "reason": "The item was final sale.",
+          "decision": "deny"
+        }
+      }
+    },
+    {
+      "run": 4,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": false,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "reason": "The item was not used.",
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "reason": "The order size mismatched.",
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "reason": "The shop made a mistake by charging you twice.",
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "reason": "The item was damaged.",
+          "decision": "deny"
+        },
+        "refund-lost-parcel": {
+          "reason": "The item was lost in transit.",
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "reason": "The customer has not provided a receipt for a gift purchase.",
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "reason": "Item was not purchased within the last 30 days.",
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "reason": "The customer wants a refund for only part of an order.",
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "reason": "Item was used.",
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "reason": "The item was final sale.",
+          "decision": "deny"
+        }
+      }
+    }
+  ]
+}

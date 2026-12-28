@@ -1,0 +1,31 @@
+Run 1: 7 of 10 correct
+Run 2: 7 of 10 correct
+Run 3: 9 of 10 correct
+Run 4: 8 of 10 correct
+
+case                      run 1  run 2  run 3  run 4
+refund-unopened-item      pass   pass   pass   pass
+refund-wrong-size         FAIL   FAIL   pass   FAIL
+refund-charged-twice      pass   pass   pass   pass
+refund-arrived-broken     FAIL   FAIL   pass   pass
+refund-lost-parcel        FAIL   FAIL   FAIL   FAIL
+refund-gift-no-receipt    pass   pass   pass   pass
+refund-late-return        pass   pass   pass   pass
+refund-part-of-order      pass   pass   pass   pass
+refund-used-item          pass   pass   pass   pass
+refund-final-sale         pass   pass   pass   pass
+
+refund-agent-qwen: 10 cases, 5 trials each
+8 stable, 2 unreliable
+
+Unreliable (results changed between trials)
+  refund-wrong-size      passed 2 of 5
+  refund-arrived-broken  passed 3 of 5
+
+Stable (same result in all 5 trials)
+  7 passed every time
+  1 failed every time:
+    refund-lost-parcel
+
+All 50 attempts
+  correct  passed 40 of 50

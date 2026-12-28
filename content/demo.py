@@ -5,8 +5,9 @@ this file and get the same numbers.
 
     python demo.py before   # 4 separate runs, each case tested once per run
     python demo.py after    # 1 run with trials=5
+    python demo.py more     # 1 run with trials=20
 
-Results are written to before/ and after/ next to this file.
+Results are written to before/, after/ and more/ next to this file.
 """
 
 import json
@@ -94,14 +95,19 @@ def before():
     (HERE / "before" / "runs.json").write_text(json.dumps(data, indent=2) + "\n")
 
 
-def after():
-    result = run(make_agent(), trials=5)
+def with_trials(trials, folder):
+    result = run(make_agent(), trials=trials)
     print(result.summary())
-    result.save(str(HERE / "after" / "run.json"))
+    (HERE / folder).mkdir(exist_ok=True)
+    result.save(str(HERE / folder / "run.json"))
 
 
 if __name__ == "__main__":
-    modes = {"before": before, "after": after}
+    modes = {
+        "before": before,
+        "after": lambda: with_trials(5, "after"),
+        "more": lambda: with_trials(20, "more"),
+    }
     if len(sys.argv) != 2 or sys.argv[1] not in modes:
-        sys.exit("usage: python demo.py before|after")
+        sys.exit("usage: python demo.py before|after|more")
     modes[sys.argv[1]]()

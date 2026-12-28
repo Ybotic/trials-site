@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 /**
  * The only place results enter the site. Everything is read from the files in content/, which
- * demo.py wrote, or counted from them. Nothing is typed in by hand.
+ * demo.py and real_model.py wrote, or counted from them. Nothing is typed in by hand.
  */
 
 export type Attempt = { answer: string; passed: boolean };
@@ -25,11 +25,36 @@ type SavedBefore = {
   runs: { run: number; score: number; cases: Record<string, boolean> }[];
 };
 
+type SavedRealRuns = { runs: { score: number }[] };
+
 type SavedAfter = {
   item_results: { case_id: string; trials: { output: string; scores: { value: boolean }[] }[] }[];
 };
 
 const read = (...parts: string[]) => readFileSync(join(process.cwd(), "content", ...parts), "utf8");
+
+/** How many of each case's attempts passed, in a saved run with trials. */
+function passesByCase(...path: string[]) {
+  const saved: SavedAfter = JSON.parse(read(...path));
+  return saved.item_results.map((item) => ({
+    id: item.case_id,
+    trials: item.trials.length,
+    passes: item.trials.filter((trial) => trial.scores[0].value).length,
+  }));
+}
+
+/** The same cases, answered by a real model. */
+function loadRealModel(style: "decide" | "explain") {
+  const saved: SavedRealRuns = JSON.parse(read("real-model", style, "runs.json"));
+  const cases = passesByCase("real-model", style, "run.json");
+  return {
+    scores: saved.runs.map((run) => run.score),
+    unreliable: cases.filter((c) => c.passes > 0 && c.passes < c.trials),
+    alwaysFailed: cases.filter((c) => c.passes === 0).length,
+  };
+}
+
+export type RealModel = ReturnType<typeof loadRealModel>;
 
 function load() {
   const before: SavedBefore = JSON.parse(read("before", "runs.json"));
@@ -53,6 +78,7 @@ function load() {
 
   const chance = new Map(before.cases.map((saved) => [saved.id, saved.chance_right]));
   const luckyStable = cases.find((c) => c.passes === c.attempts.length && chance.get(c.id)! < 1);
+  const retested = passesByCase("more", "run.json").find((c) => c.id === luckyStable?.id);
 
   return {
     cases,
@@ -63,9 +89,14 @@ function load() {
     /** Passes in Run 1 that came from cases the trials show to be unreliable. */
     luckyPasses: cases.filter((c) => c.runs[0] && !c.stable).length,
     /** A case that looks stable although the fake agent is known to get it wrong sometimes. */
-    falseComfort: luckyStable && { id: luckyStable.id, percent: Math.round(chance.get(luckyStable.id)! * 100) },
-    /** "N passed, N skipped", from the last line of the saved test run. */
-    tests: read("tests.txt").match(/\d+ passed(, \d+ skipped)?/)![0],
+    falseComfort: luckyStable &&
+      retested && { ...retested, percent: Math.round(chance.get(luckyStable.id)! * 100) },
+    realModel: { decide: loadRealModel("decide"), explain: loadRealModel("explain") },
+    /** From the last lines of the saved full test runs. */
+    tests: {
+      python: read("tests-python.txt").match(/(\d+) passed/)![1],
+      typescript: read("tests-typescript.txt").match(/# pass (\d+)/)![1],
+    },
     /** Run 1's part of the saved terminal output, and the whole output with trials. */
     beforeOutput: read("before", "output.txt").split("\n\n")[0],
     afterOutput: read("after", "output.txt").trimEnd(),

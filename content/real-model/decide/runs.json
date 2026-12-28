@@ -1,0 +1,196 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": false,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "decision": "deny"
+        },
+        "refund-lost-parcel": {
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "decision": "deny"
+        }
+      }
+    },
+    {
+      "run": 2,
+      "score": 7,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": false,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "decision": "deny"
+        },
+        "refund-lost-parcel": {
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "decision": "deny"
+        }
+      }
+    },
+    {
+      "run": 3,
+      "score": 9,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": true,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": true,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "decision": "approve"
+        },
+        "refund-charged-twice": {
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "decision": "approve"
+        },
+        "refund-lost-parcel": {
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "decision": "deny"
+        }
+      }
+    },
+    {
+      "run": 4,
+      "score": 8,
+      "cases": {
+        "refund-unopened-item": true,
+        "refund-wrong-size": false,
+        "refund-charged-twice": true,
+        "refund-arrived-broken": true,
+        "refund-lost-parcel": false,
+        "refund-gift-no-receipt": true,
+        "refund-late-return": true,
+        "refund-part-of-order": true,
+        "refund-used-item": true,
+        "refund-final-sale": true
+      },
+      "answers": {
+        "refund-unopened-item": {
+          "decision": "approve"
+        },
+        "refund-wrong-size": {
+          "decision": "deny"
+        },
+        "refund-charged-twice": {
+          "decision": "approve"
+        },
+        "refund-arrived-broken": {
+          "decision": "approve"
+        },
+        "refund-lost-parcel": {
+          "decision": "deny"
+        },
+        "refund-gift-no-receipt": {
+          "decision": "deny"
+        },
+        "refund-late-return": {
+          "decision": "deny"
+        },
+        "refund-part-of-order": {
+          "decision": "approve"
+        },
+        "refund-used-item": {
+          "decision": "deny"
+        },
+        "refund-final-sale": {
+          "decision": "deny"
+        }
+      }
+    }
+  ]
+}

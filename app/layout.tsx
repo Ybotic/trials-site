@@ -9,7 +9,7 @@ const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], w
 
 const title = HEADLINE.join(" ");
 const description =
-  "A trials option for TraceRoot's Python SDK. It runs every test case several times and shows which results you can't trust. By Yuvraj Mehta.";
+  "A trials option for TraceRoot's Python and TypeScript SDKs. It runs every test case several times and shows which results you can't trust. By Yuvraj Mehta.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

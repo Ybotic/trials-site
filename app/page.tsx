@@ -2,9 +2,17 @@ import { CopyButton } from "@/components/copy-button";
 import { Mark } from "@/components/mark";
 import { Results } from "@/components/results";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { data } from "@/lib/data";
+import { data, type RealModel } from "@/lib/data";
 import { HEADLINE } from "@/lib/headline";
-import { CODE_URL, GITHUB_URL, INSTALL, RESUME_URL, TRACEROOT_URL } from "@/lib/links";
+import {
+  CODE_URL,
+  GITHUB_URL,
+  INSTALL,
+  REAL_MODEL_URL,
+  RESUME_URL,
+  TRACEROOT_URL,
+  TS_CODE_URL,
+} from "@/lib/links";
 
 const total = data.cases.length;
 const LINK = "font-medium text-accent underline underline-offset-4 hover:decoration-2";
@@ -79,47 +87,119 @@ function Grid() {
   );
 }
 
-const CODE = ["from traceroot.eval import evaluate", "", "result = evaluate(", '    name="refund-agent",', "    dataset=cases,", "    task=refund_agent,", "    scorers=[correct],", "    local=True,", `    trials=${data.trials},`, ")", "print(result.summary())"];
+const PYTHON = `from traceroot.eval import evaluate
 
-function Code() {
+result = evaluate(
+    name="refund-agent",
+    dataset=cases,
+    task=refund_agent,
+    scorers=[correct],
+    local=True,
+    trials=${data.trials},
+)
+print(result.summary())`;
+
+const TYPESCRIPT = `import { evaluate } from '@traceroot-ai/traceroot';
+
+const result = await evaluate({
+  name: 'refund-agent',
+  dataset: cases,
+  task: refundAgent,
+  scorers: [correct],
+  local: true,
+  trials: ${data.trials},
+});
+console.log(result.summary());`;
+
+function CodeBlock({ title, code }: { title: string; code: string }) {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-4">
-      <div className="rounded-3xl bg-dark py-6 text-on-dark">
-        <div className="flex items-center justify-between gap-4 px-6 sm:px-8">
-          <p className="label text-on-dark">Your test script</p>
-          <CopyButton text={CODE.join("\n")} label="Copy the code" />
-        </div>
-        <pre
-          role="region"
-          aria-label="Example code"
-          tabIndex={0}
-          className="mt-4 overflow-x-auto font-mono text-sm leading-7 focus-visible:outline-on-dark"
-        >
-          {CODE.map((line) => (
-            <span
-              key={line}
-              className={`block w-max min-w-full px-6 sm:px-8 ${line.includes("trials=") ? "bg-warm font-semibold text-warm-ink" : ""}`}
-            >
-              {line || " "}
-            </span>
-          ))}
-        </pre>
+    <div className="min-w-0 rounded-3xl bg-dark py-6 text-on-dark">
+      <div className="flex items-center justify-between gap-4 px-6 sm:px-8">
+        <h3 className="label text-on-dark">{title}</h3>
+        <CopyButton text={code} label={`Copy: ${title}`} />
       </div>
-      <div className="rounded-3xl bg-dark py-6 text-on-dark">
-        <div className="flex items-center justify-between gap-4 px-6 sm:px-8">
-          <p className="label text-on-dark">Try my branch</p>
-          <CopyButton text={INSTALL} label="Copy the install command" />
-        </div>
-        <pre
-          role="region"
-          aria-label="Install command"
-          tabIndex={0}
-          className="mt-4 overflow-x-auto px-6 font-mono text-sm leading-7 focus-visible:outline-on-dark sm:px-8"
-        >
-          {INSTALL}
-        </pre>
-      </div>
+      <pre
+        role="region"
+        aria-label={title}
+        tabIndex={0}
+        className="mt-4 overflow-x-auto font-mono text-sm leading-7 focus-visible:outline-on-dark"
+      >
+        {code.split("\n").map((line, index) => (
+          <span
+            key={index}
+            className={`block w-max min-w-full px-6 sm:px-8 ${/^\s+trials/.test(line) ? "bg-warm font-semibold text-warm-ink" : ""}`}
+          >
+            {line || " "}
+          </span>
+        ))}
+      </pre>
     </div>
+  );
+}
+
+function RealModelCard({ title, result, children }: { title: string; result: RealModel; children: React.ReactNode }) {
+  return (
+    <div className="card min-w-0">
+      <h3 className="card-title">{title}</h3>
+      <ul aria-label="Scores of the four runs" className="mt-6 grid grid-cols-4 gap-2">
+        {result.scores.map((score, index) => (
+          <li key={index}>
+            <span className="block text-[15px]">Run {index + 1}</span>
+            <span className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-none font-bold tracking-[-0.03em] text-main">
+              {score}
+            </span>
+            <span className="sr-only"> of {total}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 border-t border-rule pt-6">{children}</div>
+    </div>
+  );
+}
+
+function RealModelSection() {
+  const { decide, explain } = data.realModel;
+  return (
+    <section aria-labelledby="real" className="mt-20 sm:mt-28">
+      <h2 id="real" className="section-title">
+        It happens with a real AI model too
+      </h2>
+      <p className="mt-4 max-w-[640px] text-[17px]">
+        I gave the same {total} cases and a written refund policy to Qwen2.5 1.5B, a small open AI model, on my own
+        computer. I tried two ways of asking, {decide.scores.length} runs each, then once more with trials=
+        {data.trials}.
+      </p>
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <RealModelCard title="Asked for a decision" result={decide}>
+          <p>
+            The score moved between runs. Trials found {decide.unreliable.length} unreliable cases:
+          </p>
+          <ul className="mt-4 space-y-3">
+            {decide.unreliable.map((c) => (
+              <li key={c.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <span className="font-mono text-sm text-main">{c.id}</span>
+                <span className="flex items-center gap-2 rounded-full bg-warm py-1 pr-3 pl-1 text-[15px] font-medium text-warm-ink">
+                  <Mark kind="mixed" />
+                  Passed {c.passes} of {c.trials}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </RealModelCard>
+        <RealModelCard title="Asked for a reason first" result={explain}>
+          <p>
+            The score didn&rsquo;t move, and trials found {explain.unreliable.length} unreliable cases. But the same{" "}
+            {explain.alwaysFailed} cases were wrong every time, so stable doesn&rsquo;t mean correct.
+          </p>
+        </RealModelCard>
+      </div>
+      <p className="mt-4 max-w-[640px]">
+        This is one small test, not proof that one way of asking is better.{" "}
+        <a className={LINK} href={REAL_MODEL_URL}>
+          See the script <Arrow />
+        </a>
+      </p>
+    </section>
   );
 }
 
@@ -145,7 +225,7 @@ export default function Home() {
         <section>
           <div className="card flex flex-col justify-between gap-12 sm:min-h-[26rem]">
             <div className="flex items-center justify-between gap-4">
-              <p className="label">An option I built for TraceRoot&rsquo;s Python SDK</p>
+              <p className="label">An option I built for TraceRoot&rsquo;s SDKs</p>
               <ThemeToggle />
             </div>
             <div>
@@ -196,7 +276,7 @@ export default function Home() {
             <a className={LINK} href={TRACEROOT_URL}>
               TraceRoot <Arrow />
             </a>{" "}
-            helps teams test AI agents. Its Python SDK tests each case once. I added an option that repeats every case and
+            helps teams test AI agents. Its SDKs, the code its users install, test each case once. I added an option that repeats every case and
             points out the ones that don&rsquo;t always pass or always fail.
           </p>
           <div className="mt-8">
@@ -215,15 +295,23 @@ export default function Home() {
           </div>
         </section>
 
+        <RealModelSection />
+
         <section aria-labelledby="code" className="mt-20 sm:mt-28">
           <h2 id="code" className="section-title">
             One line to turn it on
           </h2>
           <p className="mt-4 max-w-[640px] text-[17px]">
-            Add <code className="font-mono text-[0.9em] text-main">trials={data.trials}</code> to a local run.{" "}
-            <code className="font-mono text-[0.9em] text-main">local=True</code> means nothing is sent to TraceRoot.
+            Set <code className="font-mono text-[0.9em] text-main">trials</code> on a local run. Local means nothing is sent to
+            TraceRoot. Both SDKs print the same report. It&rsquo;s in my branches, not in the official packages.
           </p>
-          <Code />
+          <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <CodeBlock title="Python" code={PYTHON} />
+            <CodeBlock title="TypeScript" code={TYPESCRIPT} />
+          </div>
+          <div className="mt-4">
+            <CodeBlock title="Install my Python branch" code={INSTALL} />
+          </div>
         </section>
 
         <section aria-labelledby="how" className="mt-20 sm:mt-28">
@@ -242,8 +330,8 @@ export default function Home() {
             ))}
           </ol>
           <p className="mt-4 max-w-[640px]">
-            With the change, the SDK&rsquo;s full test suite passes: {data.tests}. That includes the tests I added. The
-            existing tests are unchanged.
+            With the change, both full test suites pass: {data.tests.python} tests in Python and{" "}
+            {data.tests.typescript} in TypeScript. That includes the tests I added. The existing tests are unchanged.
           </p>
         </section>
 
@@ -253,25 +341,22 @@ export default function Home() {
           </h2>
           <ul className="card mt-8 space-y-6 text-[17px] *:max-w-3xl">
             <li>
-              <strong className="font-semibold text-main">No AI model was called.</strong> The refund agent is fake: a
-              small script that picks right or wrong answers at random, from a fixed starting point so the results can be
-              repeated.
+              <strong className="font-semibold text-main">The tests here are small.</strong> The main demo uses a fake
+              agent, a script that picks right or wrong answers at random, so anyone can repeat it exactly. The real
+              model is a small one, with {total} made-up cases. I haven&rsquo;t tried it on a company&rsquo;s agent.
             </li>
             <li>
               <strong className="font-semibold text-main">Local runs only for now.</strong> TraceRoot&rsquo;s platform
-              stores one result per case, so uploaded trials would overwrite each other. The option refuses to upload,
-              and doesn&rsquo;t work with their command-line tool yet.
-            </li>
-            <li>
-              <strong className="font-semibold text-main">Python only.</strong> TraceRoot&rsquo;s TypeScript SDK is not
-              changed.
+              stores one result per case, so uploaded trials would overwrite each other. That needs a change on their
+              server, so the option refuses to upload. It doesn&rsquo;t work with their command-line tool yet either.
             </li>
             {data.falseComfort && (
               <li>
-                <strong className="font-semibold text-main">Stable is not proof.</strong> The fake agent gets{" "}
+                <strong className="font-semibold text-main">A few trials can miss things.</strong> The fake agent gets{" "}
                 <code className="font-mono text-[0.9em] text-main">{data.falseComfort.id}</code> right{" "}
-                {data.falseComfort.percent}% of the time, yet it passed all {data.trials} attempts here. More trials make
-                that less likely, but cost more.
+                {data.falseComfort.percent}% of the time, and it passed all {data.trials} attempts. With{" "}
+                {data.falseComfort.trials} trials it passed {data.falseComfort.passes} and was caught. More trials find
+                more, but cost more.
               </li>
             )}
           </ul>
@@ -282,7 +367,8 @@ export default function Home() {
         <p className="text-warm-label">Independent project by Yuvraj Mehta, not affiliated with TraceRoot.</p>
         <ul className="flex flex-wrap gap-x-12 gap-y-5">
           {[
-            { label: "View the code", url: CODE_URL },
+            { label: "Python code", url: CODE_URL },
+            { label: "TypeScript code", url: TS_CODE_URL },
             { label: "github.com/Ybotic", url: GITHUB_URL },
             { label: "Resume", url: RESUME_URL },
           ].map(
